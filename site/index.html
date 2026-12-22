@@ -579,7 +579,24 @@
 @media (max-width: 62rem) { .opening { min-height: 0; } .opening .top { gap: 2.25rem; } .opening .card { min-height: 0; margin: 5px; } }
 @media (max-width: 75rem) { .opening .shelf { gap: 1.6rem 2.6rem; } .box { flex-basis: 100px; } }
 @media (max-width: 52rem) { .opening .shelf { gap: 3.5rem 2.75rem; padding-top: 4rem; } .box { flex: 1 1 26%; max-height: 250px; } }
-@media (max-width: 34rem) { .box { flex-basis: 35%; } }
+/* Phones: the boxes come first, then the label you picked, so both fit on one screen. */
+@media (max-width: 40rem) {
+	.opening nav { gap: 0 1.25rem; font-size: 1.0625rem; }
+	.opening .bar { padding-block: 0.8rem 0.4rem; }
+	.opening .top { display: contents; }
+	.opening .copy { flex: none; padding: 0.75rem var(--gutter) 0; }
+	.opening .shelf { order: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1.25rem; margin-top: 0.5rem; padding: 1.75rem calc(var(--gutter) + 10px) 0 var(--gutter); }
+	.opening .edge { order: 2; padding-block: 0.7rem; font-size: 1.0625rem; }
+	.opening .card { order: 3; flex: none; max-width: none; margin: 1.5rem calc(var(--gutter) + 5px) 2rem; padding: 0.9rem 1rem; }
+	.opening .card .row { font-size: 1.0625rem; }
+	.opening .box { height: 132px !important; min-height: 0; max-height: none; padding: 0.7rem 0.5rem 0.6rem 0.6rem; box-shadow: 10px 0 0 var(--side), 10px 6px 14px rgba(0, 0, 0, 0.5); }
+	.box-name { font-size: 1.15rem; }
+	.box-label { padding: 5px; border-width: 2px; }
+	.box-label i { margin-top: 4px; height: 2px; }
+	.box-label i:first-child { height: 6px; }
+	.box-label i:nth-child(n + 4) { display: none; }
+	.box[aria-pressed='true'] { transform: translateY(-10px); outline: 3px solid #fff; outline-offset: 2px; }
+}
 
 /* The page below reads in one typeface, at a comfortable size. */
 section { padding: 4.5rem 0; }
@@ -715,7 +732,7 @@ a.label-card:hover { background: #243040; transform: none; }
         <h2 class="section-title">We wear them</h2>
         <p class="section-lead">The suite is not a proposal. We ship the labels on the tools we publish.</p>
         <p>
-          AppFacts on the <a href="https://www.catalystforge.com/tools">open-source shelf</a>,
+          AppFacts on the <a href="https://catalystforge.com/tools/">open-source shelf</a>,
           including the ForeBalance label at the top of this page.
           ToolFacts on the MCP servers we run: ForgeTrail, ollanet, DictaWhisper.
           SkillFacts on the skills: ForgeTrail, Smell Check, TemperPass, EmberDossier, DocuPuncture.
@@ -965,7 +982,7 @@ a.label-card:hover { background: #243040; transform: none; }
       </ul>
       <div class="xfacts-footer-credit">
         <div>© 2026 xFacts</div>
-        <div>by <a href="https://www.catalystforge.com/">Catalyst Forge</a></div>
+        <div>by <a href="https://catalystforge.com/tools/">Catalyst Forge</a></div>
         <div><a href="https://catalystforge.com/tools/">See the rest of the Catalyst Forge shelf.</a></div>
       </div>
     </div>
