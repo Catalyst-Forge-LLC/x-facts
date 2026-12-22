@@ -11,10 +11,9 @@
   <meta property="og:description" content="Small, structured labels for software: apps, product features, tools, and the AI layers when a system has them." />
   <meta property="og:url" content="https://xfacts.dev/" />
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face { font-family: 'Sora'; src: url('/fonts/sora.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
     :root {
       --ink: #101418;
       --paper: #f8fafc;
@@ -36,7 +35,7 @@
       --feature-soft: #c4d06a;
       --radius: 2px;
       --font-display: "Sora", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
       --max: 68rem;
     }
 
@@ -50,8 +49,8 @@
         radial-gradient(800px 480px at 50% -12%, rgba(124, 92, 240, 0.10), transparent 50%),
         radial-gradient(900px 500px at 92% 0%, rgba(45, 212, 191, 0.08), transparent 50%),
         linear-gradient(180deg, #0c1015 0%, var(--ink) 40%, #0a0e13 100%);
-      font-family: var(--font-mono);
-      font-size: 15px;
+      font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px;
       line-height: 1.55;
       min-height: 100vh;
     }
@@ -62,113 +61,6 @@
     .wrap {
       width: min(100% - 2rem, var(--max));
       margin-inline: auto;
-    }
-
-    /* ----- Hero ----- */
-    .hero {
-      min-height: auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-      padding: 1.5rem 0 2rem;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-      background-size: 48px 48px;
-      mask-image: radial-gradient(ellipse 80% 55% at 50% 0%, black, transparent);
-      pointer-events: none;
-    }
-
-    .hero-copy {
-      position: relative;
-      padding-bottom: 0.5rem;
-      animation: fadeup 800ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-
-    .hero-grid {
-      display: grid;
-      gap: 1.5rem;
-      align-items: start;
-    }
-
-    @media (min-width: 800px) {
-      .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(16rem, 20rem); }
-    }
-
-    .decision {
-      font-family: var(--font-display);
-      font-weight: 700;
-      font-size: clamp(1.25rem, 3vw, 1.7rem);
-      letter-spacing: -0.03em;
-      line-height: 1.2;
-      color: #fff;
-      margin: 0 0 0.65rem;
-    }
-
-    .brand {
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: clamp(2.2rem, 6vw, 3.4rem);
-      letter-spacing: -0.04em;
-      line-height: 0.95;
-      margin: 0 0 0.75rem;
-      color: #fff;
-    }
-
-    .brand .x {
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .lede {
-      font-family: var(--font-display);
-      font-weight: 500;
-      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
-      line-height: 1.35;
-      color: #e8eef5;
-      max-width: 36ch;
-      margin: 0 0 0.7rem;
-    }
-
-    .sub {
-      color: var(--mute);
-      max-width: 48ch;
-      margin: 0 0 1.15rem;
-    }
-
-    .marks {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      list-style: none;
-      margin: 0;
-      padding: 0;
-    }
-
-    .marks li {
-      width: 0.7rem;
-      height: 0.7rem;
-      border-radius: 1px;
-    }
-
-    .marks .app { background: var(--app); }
-    .marks .model { background: var(--model); }
-    .marks .tool { background: var(--tool); }
-    .marks .agent { background: var(--agent); }
-    .marks .skill { background: var(--skill); }
-    .marks .feature { background: var(--feature); }
-
-    @keyframes fadeup {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
     }
 
     /* ----- Sections ----- */
@@ -409,7 +301,6 @@
     .panel {
       display: grid;
       gap: 0.75rem;
-      animation: fadeup 700ms 60ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
     }
 
     @media (min-width: 720px) {
@@ -501,10 +392,6 @@
       color: #fff;
       font-weight: 600;
       margin-bottom: 0.25rem;
-    }
-
-    .hero-label .mini-label {
-      margin: 0;
     }
 
     /* ----- Admission ----- */
@@ -646,59 +533,107 @@
       }
     }
 
-/* Shared reading rhythm, with each family's accent and label retained. */
-.hero .brand {font-size:1.25rem;letter-spacing:-.03em;margin:0 0 1rem;line-height:1.3}
-.hero h1.lede {font-size:clamp(2rem,4.2vw,3.4rem);font-weight:650;line-height:1.12;letter-spacing:-.035em;max-width:19ch;text-wrap:balance;margin:0 0 1.25rem}
-.hero .sub {font-size:1.0625rem;line-height:1.65;max-width:58ch}
-.hero .entry-limit {font-size:.875rem;line-height:1.6;max-width:58ch;margin:1rem 0;color:var(--muted,inherit)}
-.hero .entry-kind {font-size:.875rem;line-height:1.5;margin:0 0 1rem}
-.hero .cta {display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
-.hero .cta a {display:inline-flex;align-items:center;min-height:44px;padding:.7rem 1rem;font-size:1rem}
-.hero :is(a,button):focus-visible {outline:3px solid currentColor;outline-offset:4px}
-.hero .label-plane {min-width:0;max-width:100%}
-@media(max-width:760px){.hero h1.lede{font-size:2.25rem}.hero .brand{font-size:1.125rem}.hero .cta a{max-width:100%;white-space:normal}.hero{overflow-wrap:anywhere}}
 
-.hero .cta a{border:1px solid currentColor;border-radius:6px;text-decoration:none}.hero .cta a:first-child{font-weight:700}
+/* ---- Six labels, up front, like packages on a shelf ---- */
+.opening { --gutter: clamp(20px, 4.4vw, 64px); min-height: 63.75rem; display: flex; flex-direction: column; overflow: hidden; background: radial-gradient(70% 50% at 50% 70%, #35424b, #0d1216 80%); color: #fff; font-size: 1.125rem; }
+.opening :is(h1, h2, p) { margin: 0; }
+.opening a { color: inherit; }
+.opening :is(a, button):focus-visible { outline: 4px solid #fff; outline-offset: 5px; }
+.opening .bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; padding: 1.25rem var(--gutter); }
+.opening .bar a { padding: 0.6rem 0; text-decoration: none; }
+.opening .bar a:hover { text-decoration: underline; text-underline-offset: 0.3em; }
+.opening .brand { font-family: var(--font-display); font-size: 1.94rem; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
+.opening nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; font-weight: 600; }
+.opening .top { display: flex; flex-wrap: wrap; align-items: center; gap: 1.6rem 4rem; padding: 0.75rem var(--gutter) 0; }
+.opening .copy { flex: 1.35 1 28rem; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.3rem; }
+.opening h1 { font-family: var(--font-display); font-size: clamp(2.6rem, 5.3vw, 4.75rem); font-weight: 800; line-height: 0.96; letter-spacing: -0.055em; }
+.opening .lede { max-width: 34em; font-size: 1.25rem; line-height: 1.48; }
+.opening .limit { max-width: 34em; line-height: 1.45; color: #cfd8de; }
+.opening .cta { display: inline-flex; align-items: center; min-height: 58px; padding: 0 1.75rem; background: #fff; color: #0d1216; font-size: 1.1875rem; font-weight: 800; text-decoration: none; }
+.opening .cta:hover { background: #ffc04d; color: #0d1216; }
+.opening .card { flex: 1 1 21rem; max-width: 27rem; min-height: 28rem; padding: 1.1rem 1.25rem; background: #fff; color: #111; border: 5px solid #111; box-shadow: 0 0 0 5px #fff, 0 26px 40px rgba(0, 0, 0, 0.5); }
+.opening .card h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 3.2vw, 2.8rem); font-weight: 800; line-height: 1; letter-spacing: -0.06em; white-space: nowrap; }
+.opening .asks { margin: 0.45rem 0 0; padding-bottom: 0.6rem; border-bottom: 14px solid #111; line-height: 1.25; }
+.opening .asks.big { font-size: 1.8rem; font-weight: 500; }
+.opening .card .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-bottom: 2px solid #111; font-size: 1.1875rem; line-height: 1.4; }
+.opening .card .row span { text-align: right; }
+.opening .card .read { margin-top: 0.75rem; font-weight: 700; }
+.opening .card a:hover { color: #111; }
+.opening .shelf { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1.6rem 3rem; margin-top: auto; padding: 3.75rem calc(var(--gutter) + 22px) 0 var(--gutter); }
+.box { --face: #ec7430; --side: #8f3d0f; --type: #1c0d04; position: relative; flex: 1 1 130px; min-width: 0; padding: 1.5rem 0.75rem 1.25rem 1rem; border: 0; background: linear-gradient(105deg, rgba(255, 255, 255, 0.34), transparent 42%), var(--face); color: var(--type); box-shadow: 22px 0 0 var(--side), 22px 10px 24px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; justify-content: space-between; text-align: left; font-family: var(--font-display); cursor: pointer; transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1); }
+.box:hover { transform: translateY(-8px); }
+.box[aria-pressed='true'] { transform: translateY(-34px) rotate(-2deg); }
+.box-name { font-size: clamp(1.44rem, 2.25vw, 2.06rem); font-weight: 800; line-height: 0.95; letter-spacing: -0.045em; }
+.box-label { display: block; padding: 9px; border: 3px solid #111; background: #fff; }
+.box-label i { display: block; height: 3px; margin-top: 7px; background: #888; }
+.box-label i:first-child { width: 76%; height: 10px; margin: 0; background: #111; }
+.box-label i:nth-child(2) { height: 5px; background: #111; }
+.box[data-label='model'] { --face: #6f4ff0; --side: #41309a; --type: #fff; }
+.box[data-label='tool'] { --face: #2fd6c1; --side: #0e7468; --type: #04211d; }
+.box[data-label='agent'] { --face: #ffc04d; --side: #99650d; --type: #231500; }
+.box[data-label='skill'] { --face: #ff7dbf; --side: #a3326c; --type: #2a0719; }
+.box[data-label='feature'] { --face: #a9bd45; --side: #56641a; --type: #141a02; }
+.opening .edge { position: relative; z-index: 1; padding: 1rem var(--gutter) 1.15rem; background: linear-gradient(#fff, #d5dce0 12%, #aab4ba); color: #0d1216; box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.4); font-size: 1.1875rem; font-weight: 600; line-height: 1.4; }
+.opening .edge a:hover { color: #0d1216; }
+[hidden] { display: none !important; }
+@media (max-width: 62rem) { .opening { min-height: 0; } .opening .top { gap: 2.25rem; } .opening .card { min-height: 0; margin: 5px; } }
+@media (max-width: 75rem) { .opening .shelf { gap: 1.6rem 2.6rem; } .box { flex-basis: 100px; } }
+@media (max-width: 52rem) { .opening .shelf { gap: 3.5rem 2.75rem; padding-top: 4rem; } .box { flex: 1 1 26%; max-height: 250px; } }
+@media (max-width: 34rem) { .box { flex-basis: 35%; } }
+
+/* The page below reads in one typeface, at a comfortable size. */
+section { padding: 4.5rem 0; }
+.section-title { font-weight: 800; font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.05; letter-spacing: -0.045em; }
+.section-lead, .prose p { font-size: 1.125rem; line-height: 1.55; color: #cfd8e2; max-width: 60ch; }
+.label-card { padding: 1.4rem 1.4rem 1.5rem; background: #1a222c; border: 0; border-top: 14px solid var(--mark); }
+a.label-card:hover { background: #243040; transform: none; }
+.label-card .name { font-size: 1.6rem; font-weight: 800; letter-spacing: -0.045em; }
+.label-card :is(.layer, .meta), .compare-kicker, .refused .verdict { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+.label-card .answers, .refused p, .derived-actions { font-size: 1.0625rem; line-height: 1.45; }
+:is(.rules, .evidence) li, .refused article { padding: 1.2rem 1.3rem; background: #1a222c; border: 0; border-top: 5px solid #fff; font-size: 1.0625rem; }
+:is(.rules, .evidence) li strong, .refused h3 { font-size: 1.25rem; font-weight: 800; }
+.derived-panel { background: #1a222c; }
+.derived-panel :is(table, .sub, .banner), .panel-note { font-size: 1rem; }
+.derived-panel :is(.meta, .sev, .banner strong) { font-size: 0.9375rem; letter-spacing: 0; text-transform: none; }
+.mini-label { padding: 1rem 1.1rem 1.2rem; border-top: 14px solid var(--mark); }
+.mini-label h3 { font-size: 1.5rem; letter-spacing: -0.05em; text-transform: none; }
+.mini-label .file { font-size: 0.9375rem; }
+.mini-label .row { font-size: 1rem; }
+.mini-label .accent { color: var(--ink); }
+.xfacts-family-footer, .xfacts-family-footer .xfacts-footer-nav :is(a, span) { font-size: 1rem; }
 </style>
 </head>
 <body>
-  <header class="hero">
-    <div class="wrap hero-copy">
-      <div class="hero-grid">
-        <div>
-
-          <p class="brand"><span class="x">x</span>Facts</p>
-          <p class="entry-kind">Open label formats for any software</p><h1 class="lede">See what software does, needs, and can reach.</h1>
-          <p class="sub">xFacts gives readers short, comparable labels for software capabilities, requirements, and declared reach. Maintainers publish those facts beside the project so people and agents can inspect them before adoption. Choose the labels that answer your questions.</p><div class="cta"><a class="btn btn-primary" href="#anatomy">Choose a label to read</a><a class="btn btn-ghost" href="#rules">Publish a label</a></div><p class="entry-limit">Validators check structure. The claims still need sources and review. A label is not a safety certificate.</p>
-          <ul class="marks" aria-label="xFacts family accents">
-            <li class="app" title="AppFacts"></li>
-            <li class="model" title="ModelFacts"></li>
-            <li class="tool" title="ToolFacts"></li>
-            <li class="agent" title="AgentFacts"></li>
-            <li class="skill" title="SkillFacts"></li>
-            <li class="feature" title="FeatureFacts"></li>
-          </ul>
-        </div>
-        <div class="hero-label">
-          <article class="mini-label" data-label="app" aria-label="AppFacts label for ForeBalance">
-            <h3>App Facts</h3>
-            <p class="file">ForeBalance 0.2.0 · APP_FACTS.md · 2026-09-17</p>
-            <div class="row thick"><strong>Type</strong><span>web app (SPA)</span></div>
-            <div class="row"><strong>Language</strong><span>TypeScript</span></div>
-            <div class="row"><strong>Framework</strong><span>SvelteKit</span></div>
-            <div class="row"><strong>Storage</strong><span>localStorage</span></div>
-            <div class="row thick"><strong>Hosting</strong><span>Cloudflare Pages</span></div>
-            <div class="row"><strong class="accent">License</strong><span>MIT</span></div>
-          </article>
-          <p class="panel-note" style="margin-top:0.75rem;max-width:36ch;">
-            ForeBalance is a browser app that projects a checking balance. No model inside it.
-            Values come from its published label:
-            <a href="https://appfacts.dev/examples/forebalance/APP_FACTS.md">raw file</a> ·
-            <a href="https://appfacts.dev/v#af1.eNptkk1v2zAMhv-KwdMKKA161WldgG7FWqBAul2GYaAlxlYtS4JIJzOC_PdBtvNx2E0iH5IvX-kIe9APCgL2BBqeYqYv6DEYAgUyphI8UF1hStWn7dvjHShgQRkYNKARty-gd4YCF_b1-X0mTAf6CB5DM2BTMu9joq3JLgkoyEMQN02sczwwZVCwy9jTIeYONGz35IW-O5majd6FpkSRGRSQdRIzaNhES68u55gnLOZ5ko8G_Xa5Kmgjy1y_8XGwO4-ZqjdsqPSqB-ctaPjphOCkwFJi0L-OEEDDZ55kfPC6m5SkW2WTJdyS93BSMz_jC_jj-RK_9kGLSSivioXOLOR8qehvilkuRSZa6s_LFUwyBi6Wx1AtFpxZi-MHL5hFoapHaS_ZHnNHdkm7sCrCW_KpwmArrONwHcqzw7Oq0RPD6bcC3puLJ__xMF93OHtdqhZrj5DQdNjQnx4DNlToFFJf_hexgIa9mw4KjAMNX518G-rqcVqUy5u0sac0P20rkliv17uYqZ7_6T2mVERQilxMGW-wxkk71Pcm9usNCvqRZfUUc0Orl5fNbRM4_QOCAQLO">visual label</a>.
-          </p>
-        </div>
+  <header class="opening">
+    <div class="bar">
+      <a class="brand" href="/">xFacts</a>
+      <nav aria-label="Main"><a href="#anatomy">Labels</a><a href="#rules">Publish</a><a href="/essay/why-labels/">Essay</a><a href="https://github.com/Catalyst-Forge-LLC/x-facts">GitHub</a></nav>
+    </div>
+    <div class="top">
+      <div class="copy">
+        <h1>See what software does, needs, and can reach.</h1>
+        <p class="lede">Short labels you can compare, published beside the project, so people and agents can check before they adopt.</p>
+        <a class="cta" href="#rules">Publish a label</a>
+        <p class="limit">Validators check structure. The claims still need sources and review. A label is not a safety certificate.</p>
+      </div>
+      <div class="card" aria-live="polite">
+        <div data-card="app"><h2>App Facts</h2><p class="asks">What is this app built from?</p><div class="row"><strong>App</strong><span>ForeBalance 0.2.0</span></div><div class="row"><strong>Type</strong><span>web app (SPA)</span></div><div class="row"><strong>Language</strong><span>TypeScript</span></div><div class="row"><strong>Framework</strong><span>SvelteKit</span></div><div class="row"><strong>Storage</strong><span>localStorage</span></div><div class="row"><strong>Hosting</strong><span>Cloudflare Pages</span></div><div class="row"><strong>License</strong><span>MIT</span></div><p class="read"><a href="https://appfacts.dev">Read more at appfacts.dev</a></p></div>
+        <div data-card="model" hidden><h2>Model Facts</h2><p class="asks big">What are this model’s specifications, limits, and reported results?</p><div class="row"><strong>Describes</strong><span>A model</span></div><p class="read"><a href="https://modelfacts.dev">Read more at modelfacts.dev</a></p></div>
+        <div data-card="tool" hidden><h2>Tool Facts</h2><p class="asks big">What does this tool touch when invoked?</p><div class="row"><strong>Describes</strong><span>An MCP server</span></div><p class="read"><a href="https://toolfacts.dev">Read more at toolfacts.dev</a></p></div>
+        <div data-card="agent" hidden><h2>Agent Facts</h2><p class="asks big">What may this configuration do?</p><div class="row"><strong>Describes</strong><span>An agent’s setup</span></div><p class="read"><a href="https://agentfacts.dev">Read more at agentfacts.dev</a></p></div>
+        <div data-card="skill" hidden><h2>Skill Facts</h2><p class="asks big">What will this skill teach an agent to do?</p><div class="row"><strong>Describes</strong><span>A skill package</span></div><p class="read"><a href="https://skillfacts.dev">Read more at skillfacts.dev</a></p></div>
+        <div data-card="feature" hidden><h2>Feature Facts</h2><p class="asks big">What can this product do?</p><div class="row"><strong>Describes</strong><span>A product</span></div><p class="read"><a href="https://featurefacts.dev">Read more at featurefacts.dev</a></p></div>
       </div>
     </div>
+    <div class="shelf" role="group" aria-label="Six labels">
+      <button type="button" class="box" data-label="app" aria-pressed="true" style="height: 330px"><span class="box-name">App<br />Facts</span><span class="box-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button type="button" class="box" data-label="model" aria-pressed="false" style="height: 292px"><span class="box-name">Model<br />Facts</span><span class="box-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button type="button" class="box" data-label="tool" aria-pressed="false" style="height: 346px"><span class="box-name">Tool<br />Facts</span><span class="box-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button type="button" class="box" data-label="agent" aria-pressed="false" style="height: 304px"><span class="box-name">Agent<br />Facts</span><span class="box-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button type="button" class="box" data-label="skill" aria-pressed="false" style="height: 324px"><span class="box-name">Skill<br />Facts</span><span class="box-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+      <button type="button" class="box" data-label="feature" aria-pressed="false" style="height: 284px"><span class="box-name">Feature<br />Facts</span><span class="box-label" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+    </div>
+    <p class="edge">Pick a box to read its label. The App Facts one is real, from <a href="https://appfacts.dev/v#af1.eNptkk1v2zAMhv-KwdMKKA161WldgG7FWqBAul2GYaAlxlYtS4JIJzOC_PdBtvNx2E0iH5IvX-kIe9APCgL2BBqeYqYv6DEYAgUyphI8UF1hStWn7dvjHShgQRkYNKARty-gd4YCF_b1-X0mTAf6CB5DM2BTMu9joq3JLgkoyEMQN02sczwwZVCwy9jTIeYONGz35IW-O5majd6FpkSRGRSQdRIzaNhES68u55gnLOZ5ko8G_Xa5Kmgjy1y_8XGwO4-ZqjdsqPSqB-ctaPjphOCkwFJi0L-OEEDDZ55kfPC6m5SkW2WTJdyS93BSMz_jC_jj-RK_9kGLSSivioXOLOR8qehvilkuRSZa6s_LFUwyBi6Wx1AtFpxZi-MHL5hFoapHaS_ZHnNHdkm7sCrCW_KpwmArrONwHcqzw7Oq0RPD6bcC3puLJ__xMF93OHtdqhZrj5DQdNjQnx4DNlToFFJf_hexgIa9mw4KjAMNX518G-rqcVqUy5u0sac0P20rkliv17uYqZ7_6T2mVERQilxMGW-wxkk71Pcm9usNCvqRZfUUc0Orl5fNbRM4_QOCAQLO">ForeBalance’s published label</a>.</p>
   </header>
 
   <main>
@@ -1103,6 +1038,17 @@
     }
     mountPanel("hub-panel", "/examples/forgetrail-mcp.panel.json");
     mountPanel("hub-panel-native", "/examples/forgetrail-mcp.native.panel.json");
+
+    // Pick a box to read its label. The page is complete without this; it opens on App Facts.
+    const boxes = [...document.querySelectorAll(".box")];
+    for (const box of boxes) {
+      box.addEventListener("click", () => {
+        for (const other of boxes) other.setAttribute("aria-pressed", String(other === box));
+        for (const card of document.querySelectorAll("[data-card]")) card.hidden = card.dataset.card !== box.dataset.label;
+        // On a phone the label sits above the boxes, so bring it back into view.
+        document.querySelector(".opening .card").scrollIntoView({ block: "nearest" });
+      });
+    }
   </script>
 </body>
 </html>

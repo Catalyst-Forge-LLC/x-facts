@@ -7,10 +7,9 @@
   <meta name="description" content="Portable xFacts Panel — derived tool-surface view, decoded from the URL fragment." />
   <meta name="robots" content="noindex" />
   <link rel="canonical" href="https://xfacts.dev/v/" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@600;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face { font-family: 'Sora'; src: url('/fonts/sora.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
     :root {
       --ink: #101418;
       --mute: #9aa8b8;
@@ -20,7 +19,7 @@
       --caution: #fbbf24;
       --info: #94a3b8;
       --font-display: "Sora", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
     }
     * { box-sizing: border-box; }
     body {

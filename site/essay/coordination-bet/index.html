@@ -11,10 +11,9 @@
   <meta property="og:description" content="How to help adopt, maintain, broadcast, and integrate nutrition labels for software." />
   <meta property="og:url" content="https://xfacts.dev/essay/coordination-bet/" />
   <meta property="og:type" content="article" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Sora:wght@500;700;800&display=swap" rel="stylesheet" />
   <style>
+    @font-face { font-family: 'Sora'; src: url('/fonts/sora.woff2') format('woff2'); font-weight: 100 800; font-style: normal; font-display: swap; }
+    @font-face { font-family: 'Hanken Grotesk'; src: url('/fonts/hanken-grotesk.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
     :root {
       --ink: #101418;
       --paper: #f8fafc;
@@ -25,7 +24,7 @@
       --agent: #f6ad55;
       --skill: #f472b6;
       --font-display: "Sora", sans-serif;
-      --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+      --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', Consolas, monospace;
       --max: 42rem;
     }
     * { box-sizing: border-box; }
@@ -37,8 +36,8 @@
         radial-gradient(700px 420px at 12% -8%, rgba(124, 92, 240, 0.10), transparent 55%),
         radial-gradient(600px 380px at 88% 0%, rgba(45, 212, 191, 0.08), transparent 50%),
         linear-gradient(180deg, #0c1015 0%, var(--ink) 40%, #0a0e13 100%);
-      font-family: var(--font-mono);
-      font-size: 15px;
+      font-family: "Hanken Grotesk", "Helvetica Neue", Arial, sans-serif;
+      font-size: 18px;
       line-height: 1.65;
       min-height: 100vh;
     }
@@ -77,11 +76,6 @@
 
     article.essay {
       padding: 2.25rem 0 4rem;
-      animation: fadeup 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
-    }
-    @keyframes fadeup {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: none; }
     }
     .kicker {
       font-size: 0.72rem;
@@ -177,6 +171,10 @@
     @media (prefers-reduced-motion: reduce) {
       article.essay { animation: none; }
     }
+    .kicker, .meta, .panel-links * { font-size: 1rem; letter-spacing: 0; text-transform: none; }
+    h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1; letter-spacing: -0.055em; }
+    h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.1; letter-spacing: -0.04em; }
+    .deck { font-size: 1.3rem; }
   </style>
 </head>
 <body>
